@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K&E Staff Training 2026 - 10-Day Plan</title>
+<style>
+  :root {
+    --green-dark: #1a3a2a;
+    --green-mid: #2d5a3f;
+    --green-light: #4a8c6a;
+    --green-pale: #e8f5ee;
+    --cream: #faf8f3;
+    --warm-white: #ffffff;
+    --text: #1a1a1a;
+    --text-muted: #5a5a5a;
+    --gold: #c9943e;
+    --gold-light: #f5ecd8;
+    --red-locked: #c0392b;
+    --red-bg: #fdecea;
+    --blue-info: #2980b9;
+    --blue-bg: #eaf2f8;
+    --border: #ddd;
+    --shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .header {
+    background: var(--green-dark);
+    color: white;
+    padding: 40px 24px 32px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  .header .subtitle {
+    font-size: 16px;
+    opacity: 0.85;
+    font-weight: 400;
+  }
+  .header .dates {
+    display: inline-flex;
+    gap: 16px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .header .date-chip {
+    background: rgba(255,255,255,0.15);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .nav-bar {
+    background: var(--green-mid);
+    padding: 12px 24px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-bar button {
+    background: rgba(255,255,255,0.12);
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .nav-bar button:hover { background: rgba(255,255,255,0.25); }
+  .nav-bar button.active { background: var(--gold); color: var(--green-dark); }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 16px;
+  }
+
+  /* Locked-In Banner */
+  .locked-banner {
+    background: var(--red-bg);
+    border: 1px solid var(--red-locked);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+  .locked-banner h3 {
+    color: var(--red-locked);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .locked-banner .items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .locked-banner .lock-item {
+    background: white;
+    border: 1px solid #e8c4c0;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .locked-banner .lock-item strong { color: var(--red-locked); }
+
+  /* Daily Rhythm */
+  .rhythm-card {
+    background: var(--blue-bg);
+    border: 1px solid #b8d4e8;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    cursor: pointer;
+  }
+  .rhythm-card h3 {
+    color: var(--blue-info);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .rhythm-card .toggle-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .rhythm-detail {
+    display: none;
+    margin-top: 12px;
+  }
+  .rhythm-detail.open { display: block; }
+  .rhythm-detail table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .rhythm-detail td {
+    padding: 4px 8px;
+    border-bottom: 1px solid #d4e4f0;
+  }
+  .rhythm-detail td:first-child {
+    font-weight: 600;
+    width: 80px;
+    color: var(--blue-info);
+  }
+
+  /* Day Cards */
+  .day-card {
+    background: var(--warm-white);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .day-header {
+    padding: 20px 24px 16px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .day-header:hover { background: var(--green-pale); }
+  .day-num {
+    background: var(--green-dark);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .day-num.day-off {
+    background: var(--gold);
+    color: var(--green-dark);
+  }
+  .day-info { flex: 1; }
+  .day-info h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .day-info .day-date {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .day-info .day-arc {
+    font-size: 13px;
+    color: var(--green-light);
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .day-info .day-outcome {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    font-style: italic;
+  }
+  .chevron {
+    font-size: 20px;
+    color: var(--text-muted);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+    margin-top: 12px;
+  }
+  .day-card.open .chevron { transform: rotate(180deg); }
+
+  .day-body {
+    display: none;
+    padding: 0 24px 20px;
+  }
+  .day-card.open .day-body { display: block; }
+
+  .who-arrives {
+    background: var(--green-pale);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  .who-arrives strong { color: var(--green-dark); }
+
+  /* Schedule Table */
+  .schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .schedule-table th {
+    text-align: left;
+    padding: 8px 10px;
+    background: var(--green-pale);
+    color: var(--green-dark);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--green-light);
+  }
+  .schedule-table td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+  }
+  .schedule-table tr:last-child td { border-bottom: none; }
+  .schedule-table .time-col {
+    font-weight: 600;
+    white-space: nowrap;
+    width: 90px;
+    color: var(--green-mid);
+  }
+  .schedule-table .session-name {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .schedule-table .session-desc {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 2px;
+  }
+  .schedule-table .facilitator {
+    font-size: 12px;
+    color: var(--green-light);
+    font-weight: 500;
+  }
+  .schedule-table .recipe-ref {
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* Locked row */
+  .schedule-table tr.locked {
+    background: var(--red-bg);
+  }
+  .schedule-table tr.locked .time-col { color: var(--red-locked); font-weight: 700; }
+  .schedule-table tr.locked .session-name { color: var(--red-locked); }
+  .locked-badge {
+    display: inline-block;
+    background: var(--red-locked);
+    color: white;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* Break/meal rows */
+  .schedule-table tr.break-row td {
+    color: var(--text-muted);
+    font-size: 12px;
+    padding: 6px 10px;
+    background: #fafafa;
+    font-style: italic;
+  }
+
+  /* Still to Schedule */
+  .todo-section {
+    background: var(--gold-light);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  .todo-section h3 {
+    color: var(--gold);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+  .todo-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(201,148,62,0.2);
+    font-size: 13px;
+  }
+  .todo-item:last-child { border-bottom: none; }
+  .todo-check {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--gold);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .todo-item strong { color: var(--green-dark); }
+
+  /* Recipe Book Reference */
+  .ref-section {
+    background: var(--warm-white);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .ref-header {
+    padding: 16px 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--green-pale);
+  }
+  .ref-header:hover { background: #d9ede2; }
+  .ref-header h3 {
+    font-size: 15px;
+    color: var(--green-dark);
+  }
+  .ref-body { display: none; padding: 16px 20px; }
+  .ref-section.open .ref-body { display: block; }
+
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .ref-table th {
+    text-align: left;
+    padding: 6px 8px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    border-bottom: 2px solid #eee;
+  }
+  .ref-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .ref-table .page-num {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* Assumptions */
+  .assumptions {
+    background: var(--warm-white);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+  .assumptions h3 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .assumptions ol {
+    padding-left: 20px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .assumptions li { margin-bottom: 6px; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 32px 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 640px) {
+    .header h1 { font-size: 22px; }
+    .nav-bar { padding: 8px 12px; gap: 4px; }
+    .nav-bar button { padding: 6px 10px; font-size: 11px; }
+    .day-header { padding: 14px 16px 12px; }
+    .day-body { padding: 0 16px 16px; }
+    .schedule-table { font-size: 12px; }
+    .container { padding: 16px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>K&E Staff Training 2026</h1>
+  <div class="subtitle">Complete 10-Day Plan</div>
+  <div class="dates">
+    <span class="date-chip">June 14-23</span>
+    <span class="date-chip">8 Training Days + Arrival + Day Off</span>
+    <span class="date-chip">Kids Arrive June 24</span>
+  </div>
+</div>
+
+<div class="nav-bar" id="navBar">
+  <button data-day="overview" class="active">Overview</button>
+  <button data-day="day0">Day 0</button>
+  <button data-day="day1">Day 1</button>
+  <button data-day="day2">Day 2</button>
+  <button data-day="day3">Day 3</button>
+  <button data-day="day4">Day 4</button>
+  <button data-day="day5">Day Off</button>
+  <button data-day="day6">Day 6</button>
+  <button data-day="day7">Day 7</button>
+  <button data-day="day8">Day 8</button>
+  <button data-day="day9">Day 9</button>
+  <button data-day="reference">Recipe Book</button>
+</div>
+
+<div class="container">
+
+  <!-- LOCKED-IN BANNER -->
+  <div class="locked-banner" id="overview">
+    <h3>Locked-In Items</h3>
+    <div class="items">
+      <div class="lock-item"><strong>June 16, 8pm</strong> Square Dancing</div>
+      <div class="lock-item"><strong>June 17, 2:30pm</strong> Dave Malter</div>
+      <div class="lock-item"><strong>June 19</strong> Day Off (Weirs Beach)</div>
+      <div class="lock-item"><strong>TBD</strong> Counselor Show Rehearsals</div>
+      <div class="lock-item"><strong>TBD</strong> Walmart Run</div>
+    </div>
+  </div>
+
+  <!-- DAILY RHYTHM -->
+  <div class="rhythm-card" onclick="this.querySelector('.rhythm-detail').classList.toggle('open')">
+    <h3>Daily Rhythm (Training Days)</h3>
+    <div class="toggle-hint">Click to expand default schedule</div>
+    <div class="rhythm-detail">
+      <table>
+        <tr><td>7:30am</td><td>Breakfast</td></tr>
+        <tr><td>8:15am</td><td>Coffee Talk / Morning Reflection</td></tr>
+        <tr><td>9:00am</td><td>Morning Session 1</td></tr>
+        <tr><td>10:30am</td><td>Break</td></tr>
+        <tr><td>10:45am</td><td>Morning Session 2</td></tr>
+        <tr><td>12:15pm</td><td>Lunch</td></tr>
+        <tr><td>1:00pm</td><td>Rest / Admin Time</td></tr>
+        <tr><td>2:00pm</td><td>Afternoon Session 1</td></tr>
+        <tr><td>3:30pm</td><td>Break</td></tr>
+        <tr><td>3:45pm</td><td>Afternoon Session 2</td></tr>
+        <tr><td>5:15pm</td><td>Free Time</td></tr>
+        <tr><td>6:00pm</td><td>Dinner</td></tr>
+        <tr><td>7:00pm</td><td>Evening Program / Activity</td></tr>
+        <tr><td>9:00pm</td><td>Embers (nightly unit reflection)</td></tr>
+        <tr><td>10:00pm</td><td>Staff free time</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============== DAY 0 ============== -->
+  <div class="day-card" id="day0">
+    <div class="day-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="day-num">0</div>
+      <div class="day-info">
+        <h2>Arrival Day</h2>
+        <div class="day-date">Saturday, June 14</div>
+        <div class="day-arc">Arc: Welcome &amp; Belonging</div>
+        <div class="day-outcome">Make arrival feel like checking into a resort, not reporting for duty.</div>
+      </div>
+      <div class="chevron">&#9660;</div>
+    </div>
+    <div class="day-body">
+      <div class="who-arrives"><strong>Who Arrives:</strong> General Counselors, Remaining Program Staff (ULs, DLs, cert staff already on site since June 11-12)</div>
+      <table class="schedule-table">
+        <thead><tr><th>Time</th><th>Session</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="time-col">10am-4pm</td>
+            <td><span class="session-name">Rolling Arrival Window</span><div class="session-desc">Station-based check-in. Connectors greeting at entrance. Nametag station, health forms, settle into housing.</div></td>
+            <td><span class="recipe-ref">Recipe Book p11-13</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">4:00pm</td>
+            <td><span class="session-name">Welcome Snack / Lawn Hangout</span><div class="session-desc">Music, lawn games, snacks. Returners mixing with new staff. No formal programming yet.</div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td class="time-col">5:30pm</td>
+            <td><span class="session-name">First Two Hours with Entire Team</span><div class="session-desc">Hiddy Crics (logistical need-to-knows), schedule overview, where things are, when meals happen. Answer the "WTF is going on" questions early.</div></td>
+            <td><span class="recipe-ref">Recipe Book p14-17</span></td>
+          </tr>
+          <tr class="break-row"><td>6:30pm</td><td colspan="2">Dinner (first meal together)</td></tr>
+          <tr>
+            <td class="time-col">7:30pm</td>
+            <td><span class="session-name">Community Building Activities</span><div class="session-desc">Shields &amp; Dragons, Community Agreements, Affinity Group intros. Post-it note exercise.</div></td>
+            <td><span class="recipe-ref">Recipe Book p21-24</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">9:00pm</td>
+            <td><span class="session-name">Cabin Bonding</span><div class="session-desc">Theme creation, decoration, getting to know your living group. Love Seat, Dance Detective, or other icebreakers.</div></td>
+            <td><span class="recipe-ref">Recipe Book p18-20</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============== DAY 1 ============== -->
+  <div class="day-card" id="day1">
+    <div class="day-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="day-num">1</div>
+      <div class="day-info">
+        <h2>"Why We Are Here"</h2>
+        <div class="day-date">Sunday, June 15</div>
+        <div class="day-arc">Arc 1: Set the Tone</div>
+        <div class="day-outcome">Staff understand this is meaningful work and what "great" looks like.</div>
+      </div>
+      <div class="chevron">&#9660;</div>
+    </div>
+    <div class="day-body">
+      <table class="schedule-table">
+        <thead><tr><th>Time</th><th>Session</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="time-col">8:15am</td>
+            <td><span class="session-name">Coffee Talk</span><div class="session-desc">"What brought you to camp?"</div></td>
+            <td><span class="facilitator">Returner-led</span><br><span class="recipe-ref">p150-151</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">9:00am</td>
+            <td><span class="session-name">Your Job This Summer</span><div class="session-desc">Mission, what we're trying to accomplish, thank you for being here. Cultural expectations, three agreements, energy and ownership and presence. "How you get fired from camp."</div></td>
+            <td><span class="facilitator">Jack</span></td>
+          </tr>
+          <tr class="break-row"><td>10:30am</td><td colspan="2">Break</td></tr>
+          <tr>
+            <td class="time-col">10:45am</td>
+            <td><span class="session-name">"Ripples Begin With You"</span><div class="session-desc">The power of choice. Your impact is real and it starts now.</div></td>
+            <td><span class="facilitator">Jack</span><br><span class="recipe-ref">p50-51</span></td>
+          </tr>
+          <tr class="break-row"><td>12:15pm</td><td colspan="2">Lunch</td></tr>
+          <tr class="break-row"><td>1:00pm</td><td colspan="2">Rest Period</td></tr>
+          <tr>
+            <td class="time-col">2:00pm</td>
+            <td><span class="session-name">G.R.E.A.T. Camp Staff</span><div class="session-desc">Framework for what makes a great counselor. Letters activity.</div></td>
+            <td><span class="recipe-ref">p64-65</span></td>
+          </tr>
+          <tr class="break-row"><td>3:30pm</td><td colspan="2">Break</td></tr>
+          <tr>
+            <td class="time-col">3:45pm</td>
+            <td><span class="session-name">Camp Tours</span><div class="session-desc">Learning Tour with sticky notes and signage. Groups led by returners. Get lost on purpose.</div></td>
+            <td><span class="facilitator">Returners/DLs</span><br><span class="recipe-ref">p17</span></td>
+          </tr>
+          <tr class="break-row"><td>5:15pm</td><td colspan="2">Free Time</td></tr>
+          <tr class="break-row"><td>6:00pm</td><td colspan="2">Dinner</td></tr>
+          <tr>
+            <td class="time-col">7:00pm</td>
+            <td><span class="session-name">Welcome Mocktail Hour</span><div class="session-desc">Community building disguised as a party. Music, lawn games, connection activities.</div></td>
+            <td><span class="facilitator">Ali</span><br><span class="recipe-ref">p21-24</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">9:00pm</td>
+            <td><span class="session-name">Embers</span><div class="session-desc">Unit reflection</div></td>
+            <td><span class="facilitator">ULs</span><br><span class="recipe-ref">p149</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============== DAY 2 ============== -->
+  <div class="day-card" id="day2">
+    <div class="day-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="day-num">2</div>
+      <div class="day-info">
+        <h2>"How We Take Care of Each Other" (Part 1)</h2>
+        <div class="day-date">Monday, June 16</div>
+        <div class="day-arc">Arc 2: Core Skills</div>
+        <div class="day-outcome">Staff can handle people, pressure, and problems.</div>
+      </div>
+      <div class="chevron">&#9660;</div>
+    </div>
+    <div class="day-body">
+      <table class="schedule-table">
+        <thead><tr><th>Time</th><th>Session</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="time-col">8:15am</td>
+            <td><span class="session-name">Coffee Talk</span><div class="session-desc">"Tell us about a kid who changed your perspective"</div></td>
+            <td><span class="recipe-ref">p150-151</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">9:00am</td>
+            <td><span class="session-name">Camper Care Basics</span><div class="session-desc">First 72 hours, homesickness, making camp feel like home.</div></td>
+            <td><span class="facilitator">Violet</span><br><span class="recipe-ref">p216, p58-59</span></td>
+          </tr>
+          <tr class="break-row"><td>10:30am</td><td colspan="2">Break</td></tr>
+          <tr>
+            <td class="time-col">10:45am</td>
+            <td><span class="session-name">Partnering with Campers</span><div class="session-desc">Heart-centered caregiving. Scenario role-plays.</div></td>
+            <td><span class="recipe-ref">p75-76</span></td>
+          </tr>
+          <tr class="break-row"><td>12:15pm</td><td colspan="2">Lunch</td></tr>
+          <tr class="break-row"><td>1:00pm</td><td colspan="2">Rest Period</td></tr>
+          <tr>
+            <td class="time-col">2:00pm</td>
+            <td><span class="session-name">Behavioral Tools</span><div class="session-desc">Weird not wrong, refusal, meltdowns, boundary testing, fear of failure, hygiene, connection-seeking, punishment vs. consequence.</div></td>
+            <td><span class="facilitator">Violet</span><br><span class="recipe-ref">p55-57</span></td>
+          </tr>
+          <tr class="break-row"><td>3:30pm</td><td colspan="2">Break</td></tr>
+          <tr>
+            <td class="time-col">3:45pm</td>
+            <td><span class="session-name">Ages and Stages</span><div class="session-desc">Camper wellbeing by age group. What to expect from your division.</div></td>
+            <td><span class="recipe-ref">p83-84, p217-218</span></td>
+          </tr>
+          <tr class="break-row"><td>5:15pm</td><td colspan="2">Free Time</td></tr>
+          <tr class="break-row"><td>6:00pm</td><td colspan="2">Dinner</td></tr>
+          <tr class="locked">
+            <td class="time-col">8:00pm</td>
+            <td><span class="session-name">SQUARE DANCING<span class="locked-badge">Locked</span></span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td class="time-col">9:30pm</td>
+            <td><span class="session-name">Embers</span></td>
+            <td><span class="facilitator">ULs</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============== DAY 3 ============== -->
+  <div class="day-card" id="day3">
+    <div class="day-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="day-num">3</div>
+      <div class="day-info">
+        <h2>"How We Take Care of Each Other" (Part 2)</h2>
+        <div class="day-date">Tuesday, June 17</div>
+        <div class="day-arc">Arc 2 continued: Core Skills + Safety</div>
+        <div class="day-outcome">Staff understand safety as love.</div>
+      </div>
+      <div class="chevron">&#9660;</div>
+    </div>
+    <div class="day-body">
+      <table class="schedule-table">
+        <thead><tr><th>Time</th><th>Session</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="time-col">8:15am</td>
+            <td><span class="session-name">Coffee Talk</span><div class="session-desc">"What's your biggest fear about this summer?"</div></td>
+            <td><span class="recipe-ref">p150-151</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">9:00am</td>
+            <td><span class="session-name">Conflict in Community</span><div class="session-desc">Managing up, assuming positive intent, making time and space to talk it out, how to ask for help, supporting kids through conflict, you cannot have beef with kids.</div></td>
+            <td><span class="recipe-ref">p77-78</span></td>
+          </tr>
+          <tr class="break-row"><td>10:30am</td><td colspan="2">Break</td></tr>
+          <tr>
+            <td class="time-col">10:45am</td>
+            <td><span class="session-name">Practicing Coworker Confrontations</span><div class="session-desc">Role-play stations. Real scenarios.</div></td>
+            <td><span class="recipe-ref">p89-93</span></td>
+          </tr>
+          <tr class="break-row"><td>12:15pm</td><td colspan="2">Lunch</td></tr>
+          <tr class="break-row"><td>1:00pm</td><td colspan="2">Rest Period</td></tr>
+          <tr class="locked">
+            <td class="time-col">2:30pm</td>
+            <td><span class="session-name">DAVE MALTER - Child Abuse &amp; Harassment<span class="locked-badge">Locked</span></span><div class="session-desc">Professor Dave</div></td>
+            <td></td>
+          </tr>
+          <tr class="break-row"><td>3:30pm</td><td colspan="2">Break</td></tr>
+          <tr>
+            <td class="time-col">3:45pm</td>
+            <td><span class="session-name">Fostering a Culture of Safety at Camp</span><div class="session-desc">Reframing safety as an act of love. Active supervision. Emergency procedures overview.</div></td>
+            <td><span class="recipe-ref">p70-74, p40, p102-103</span></td>
+          </tr>
+          <tr class="break-row"><td>5:15pm</td><td colspan="2">Free Time</td></tr>
+          <tr class="break-row"><td>6:00pm</td><td colspan="2">Dinner</td></tr>
+          <tr>
+            <td class="time-col">7:00pm</td>
+            <td><span class="session-name">Survivor Night / Murder Mystery</span><div class="session-desc">Running an amazing evening program. Staff experience it, then debrief how it was built.</div></td>
+            <td><span class="facilitator">Emma/Julian</span><br><span class="recipe-ref">p126-130</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">9:00pm</td>
+            <td><span class="session-name">Embers</span></td>
+            <td><span class="facilitator">ULs</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============== DAY 4 ============== -->
+  <div class="day-card" id="day4">
+    <div class="day-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="day-num">4</div>
+      <div class="day-info">
+        <h2>"How Camp Works" (Part 1)</h2>
+        <div class="day-date">Wednesday, June 18</div>
+        <div class="day-arc">Arc 3: Systems and Experience</div>
+        <div class="day-outcome">Staff know how camp runs and how to create great experiences.</div>
+      </div>
+      <div class="chevron">&#9660;</div>
+    </div>
+    <div class="day-body">
+      <table class="schedule-table">
+        <thead><tr><th>Time</th><th>Session</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="time-col">8:15am</td>
+            <td><span class="session-name">Coffee Talk</span><div class="session-desc">"What's a small moment that made you feel like you belonged somewhere?"</div></td>
+            <td><span class="recipe-ref">p150-151</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">9:00am</td>
+            <td><span class="session-name">What This Summer's Gonna Be Like</span><div class="session-desc">Sylvia's overview. Then "Science Fair" format where each area/program presents what they do.</div></td>
+            <td><span class="facilitator">Sylvia + Area Directors</span></td>
+          </tr>
+          <tr class="break-row"><td>10:30am</td><td colspan="2">Break</td></tr>
+          <tr>
+            <td class="time-col">10:45am</td>
+            <td><span class="session-name">Daily Schedule and Flow</span><div class="session-desc">Timing, transitions, the day sheet, communication systems (walkies, PA, posted schedules, meetings).</div></td>
+            <td><span class="facilitator">Violet</span><br><span class="recipe-ref">p46-47</span></td>
+          </tr>
+          <tr class="break-row"><td>12:15pm</td><td colspan="2">Lunch</td></tr>
+          <tr class="break-row"><td>1:00pm</td><td colspan="2">Rest Period</td></tr>
+          <tr>
+            <td class="time-col">2:00pm</td>
+            <td><span class="session-name">A Day at Camp (MOCK DAY begins)</span><div class="session-desc">Run the afternoon like an actual camp day. Staff rotate through activities as "campers." Illuminating the hidden curriculum at every transition.</div></td>
+            <td><span class="facilitator">All staff</span><br><span class="recipe-ref">p25-36, p177-178, p179</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">5:15pm</td>
+            <td><span class="session-name">Debrief Mock Afternoon</span></td>
+            <td><span class="recipe-ref">p37-39</span></td>
+          </tr>
+          <tr class="break-row"><td>6:00pm</td><td colspan="2">Dinner</td></tr>
+          <tr>
+            <td class="time-col">7:00pm</td>
+            <td><span class="session-name">How to Lead a Great Activity</span><div class="session-desc">What makes magic moments. Building peak moments. Arthur Games (teach camp sports together).</div></td>
+            <td><span class="recipe-ref">p112-113, p105-106</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">9:00pm</td>
+            <td><span class="session-name">Embers</span></td>
+            <td><span class="facilitator">ULs</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============== DAY 5 (DAY OFF) ============== -->
+  <div class="day-card" id="day5">
+    <div class="day-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="day-num day-off">OFF</div>
+      <div class="day-info">
+        <h2>Day Off - Weirs Beach</h2>
+        <div class="day-date">Thursday, June 19</div>
+        <div class="day-arc" style="color: var(--gold);">Rest &amp; Recharge</div>
+      </div>
+      <div class="chevron">&#9660;</div>
+    </div>
+    <div class="day-body">
+      <table class="schedule-table">
+        <thead><tr><th>Time</th><th>Session</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="time-col">9:00am</td>
+            <td><span class="session-name">Depart for Weirs Beach</span></td>
+            <td>Determine which admin go with the group</td>
+          </tr>
+          <tr>
+            <td class="time-col">All Day</td>
+            <td><span class="session-name">Beach, town, freedom</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td class="time-col">Evening</td>
+            <td><span class="session-name">Return to camp</span></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top: 12px; padding: 10px 14px; background: var(--gold-light); border-radius: 8px; font-size: 13px;">
+        <strong>Admin team:</strong> Use this day for planning, logistics review, and finalizing Days 6-8 content.
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== DAY 6 ============== -->
+  <div class="day-card" id="day6">
+    <div class="day-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="day-num">6</div>
+      <div class="day-info">
+        <h2>"How Camp Works" (Part 2) - Full Mock Day</h2>
+        <div class="day-date">Friday, June 20</div>
+        <div class="day-arc">Arc 3 continued: Systems + Experience</div>
+        <div class="day-outcome">Staff have physically practiced running camp.</div>
+      </div>
+      <div class="chevron">&#9660;</div>
+    </div>
+    <div class="day-body">
+      <table class="schedule-table">
+        <thead><tr><th>Time</th><th>Session</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="time-col">8:15am</td>
+            <td><span class="session-name">Coffee Talk</span><div class="session-desc">"Best thing about your day off?"</div></td>
+            <td><span class="recipe-ref">p150-151</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">9:00am</td>
+            <td><span class="session-name">FULL MOCK DAY</span><div class="session-desc">Run a complete camp day from morning meeting through evening. Character cards assigned. Staff play camper roles: picky eater, homesick kid, kid who refuses, gender-inclusive housing request.</div></td>
+            <td><span class="facilitator">All</span><br><span class="recipe-ref">p25-36</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">10:30am</td>
+            <td><span class="session-desc" style="font-style:italic">Mock day continues - activity period 1</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td class="time-col">10:45am</td>
+            <td><span class="session-desc" style="font-style:italic">Mock day continues - activity period 2 (Studio / Woods / Waterfront practice)</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td class="time-col">12:15pm</td>
+            <td><span class="session-desc" style="font-style:italic">Lunch (run like camp lunch, with meal cleanup training)</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td class="time-col">1:00pm</td>
+            <td><span class="session-desc" style="font-style:italic">Rest Period (run like camp rest, including supervision expectations)</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td class="time-col">2:00pm</td>
+            <td><span class="session-desc" style="font-style:italic">Mock day continues - afternoon activities</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td class="time-col">3:30pm</td>
+            <td><span class="session-desc" style="font-style:italic">Mock day continues - free swim / free play</span></td>
+            <td><span class="recipe-ref">p105-106</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">5:15pm</td>
+            <td><span class="session-name">Debriefing Mock Day + Affinity Groups</span></td>
+            <td><span class="recipe-ref">p37-39</span></td>
+          </tr>
+          <tr class="break-row"><td>6:00pm</td><td colspan="2">Dinner</td></tr>
+          <tr>
+            <td class="time-col">7:00pm</td>
+            <td><span class="session-name">Practice Evening Program</span><div class="session-desc">Staff actually run one. Rotate groups through stations so everyone gets reps.</div></td>
+            <td><span class="facilitator">Emma/Julian</span><br><span class="recipe-ref">p126-130</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">9:00pm</td>
+            <td><span class="session-name">Embers</span></td>
+            <td><span class="facilitator">ULs</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============== DAY 7 ============== -->
+  <div class="day-card" id="day7">
+    <div class="day-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="day-num">7</div>
+      <div class="day-info">
+        <h2>"Your People"</h2>
+        <div class="day-date">Saturday, June 21</div>
+        <div class="day-arc">Arc 4: Teams and Belonging</div>
+        <div class="day-outcome">Staff feel anchored and supported in their actual teams.</div>
+      </div>
+      <div class="chevron">&#9660;</div>
+    </div>
+    <div class="day-body">
+      <table class="schedule-table">
+        <thead><tr><th>Time</th><th>Session</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="time-col">8:15am</td>
+            <td><span class="session-name">Coffee Talk</span><div class="session-desc">"Who's someone at camp you want to get to know better?"</div></td>
+            <td><span class="recipe-ref">p150-151</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">9:00am</td>
+            <td><span class="session-name">Division Time</span><div class="session-desc">Divisions meet. DLs lead. Culture setting for Kenwood and Evergreen separately. What makes your division special.</div></td>
+            <td><span class="facilitator">DLs (Elise, Lily Bell, Sean, Ollie, DJ)</span></td>
+          </tr>
+          <tr class="break-row"><td>10:30am</td><td colspan="2">Break</td></tr>
+          <tr>
+            <td class="time-col">10:45am</td>
+            <td><span class="session-name">Unit Time + Camper Confidentials</span><div class="session-desc">Units meet. Review who your campers are. What our kids need. Co-Counselor Agreements.</div></td>
+            <td><span class="facilitator">ULs</span><br><span class="recipe-ref">p104, p224-227</span></td>
+          </tr>
+          <tr class="break-row"><td>12:15pm</td><td colspan="2">Lunch</td></tr>
+          <tr class="break-row"><td>1:00pm</td><td colspan="2">Rest Period</td></tr>
+          <tr>
+            <td class="time-col">2:00pm</td>
+            <td><span class="session-name">DEIB / The Hidden Curriculum</span><div class="session-desc">We are international. Stay curious. Belonging. Testimonials about entering the community.</div></td>
+            <td><span class="recipe-ref">p79-82, p177-178, p181-185</span></td>
+          </tr>
+          <tr class="break-row"><td>3:30pm</td><td colspan="2">Break</td></tr>
+          <tr>
+            <td class="time-col">3:45pm</td>
+            <td><span class="session-name">Core Stories</span><div class="session-desc">Staff share their stories. Vulnerability exercise. Building trust between people who will rely on each other daily.</div></td>
+            <td><span class="recipe-ref">p136-140</span></td>
+          </tr>
+          <tr class="break-row"><td>5:15pm</td><td colspan="2">Free Time</td></tr>
+          <tr class="break-row"><td>6:00pm</td><td colspan="2">Dinner</td></tr>
+          <tr>
+            <td class="time-col">7:00pm</td>
+            <td><span class="session-name">Unit Campfires</span><div class="session-desc">Ali leads songs/cheers first 30 min, then units break out to run their own campfire. Practice songs, cheers, and traditions.</div></td>
+            <td><span class="facilitator">Ali + ULs</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">9:00pm</td>
+            <td><span class="session-name">Embers</span></td>
+            <td><span class="facilitator">ULs</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============== DAY 8 ============== -->
+  <div class="day-card" id="day8">
+    <div class="day-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="day-num">8</div>
+      <div class="day-info">
+        <h2>"What Happens When Things Go Wrong"</h2>
+        <div class="day-date">Sunday, June 22</div>
+        <div class="day-arc">Arc 5: Application Under Pressure</div>
+        <div class="day-outcome">Staff can make decisions under pressure.</div>
+      </div>
+      <div class="chevron">&#9660;</div>
+    </div>
+    <div class="day-body">
+      <table class="schedule-table">
+        <thead><tr><th>Time</th><th>Session</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="time-col">8:15am</td>
+            <td><span class="session-name">Coffee Talk</span><div class="session-desc">"What's a mistake you've made that taught you something?"</div></td>
+            <td><span class="recipe-ref">p150-151</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">9:00am</td>
+            <td><span class="session-name">"What Are Our Options?"</span><div class="session-desc">Scenario-based training. Camper issues, staff conflict, schedule chaos, safety moments. Rotate through stations.</div></td>
+            <td><span class="facilitator">Violet</span><br><span class="recipe-ref">p85-93, p94-95</span></td>
+          </tr>
+          <tr class="break-row"><td>10:30am</td><td colspan="2">Break</td></tr>
+          <tr>
+            <td class="time-col">10:45am</td>
+            <td><span class="session-name">"No, Really, What Are You Going to Say to a Camper?"</span><div class="session-desc">Micro role-plays. Actual words you'll use. Rep work.</div></td>
+            <td><span class="recipe-ref">p163-165</span></td>
+          </tr>
+          <tr class="break-row"><td>12:15pm</td><td colspan="2">Lunch</td></tr>
+          <tr class="break-row"><td>1:00pm</td><td colspan="2">Rest Period</td></tr>
+          <tr>
+            <td class="time-col">2:00pm</td>
+            <td><span class="session-name">Two-Token Leadership</span><div class="session-desc">Big deal or no big deal? How to triage and decide.</div></td>
+            <td><span class="recipe-ref">p193-194</span></td>
+          </tr>
+          <tr class="break-row"><td>3:30pm</td><td colspan="2">Break</td></tr>
+          <tr>
+            <td class="time-col">3:45pm</td>
+            <td><span class="session-name">How Trips / Special Events / Time Off Work</span><div class="session-desc">Logistics sessions. OD/OC, POs, off-camp protocols.</div></td>
+            <td><span class="facilitator">DJ/Dave (trips), Emma (events)</span></td>
+          </tr>
+          <tr class="break-row"><td>5:15pm</td><td colspan="2">Free Time</td></tr>
+          <tr class="break-row"><td>6:00pm</td><td colspan="2">Dinner</td></tr>
+          <tr>
+            <td class="time-col">7:00pm</td>
+            <td><span class="session-name">Counselor Show Rehearsal</span></td>
+            <td><span class="facilitator">Staff-led</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">9:00pm</td>
+            <td><span class="session-name">Embers</span></td>
+            <td><span class="facilitator">ULs</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============== DAY 9 ============== -->
+  <div class="day-card" id="day9">
+    <div class="day-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="day-num">9</div>
+      <div class="day-info">
+        <h2>"Ready"</h2>
+        <div class="day-date">Monday, June 23</div>
+        <div class="day-arc">Arc 6: Extra Tools + Arc 7: Arrival Day Prep</div>
+        <div class="day-outcome">Staff have backup plans, camp culture chops, and feel ready for Day 1.</div>
+      </div>
+      <div class="chevron">&#9660;</div>
+    </div>
+    <div class="day-body">
+      <table class="schedule-table">
+        <thead><tr><th>Time</th><th>Session</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="time-col">8:15am</td>
+            <td><span class="session-name">Coffee Talk</span><div class="session-desc">"What are you most excited about?"</div></td>
+            <td><span class="recipe-ref">p150-151</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">9:00am</td>
+            <td><span class="session-name">Camper Arrival Day Training</span><div class="session-desc">What arrival looks like. The first hour with your bunk. Show flow. Station assignments. Practice the stations.</div></td>
+            <td><span class="recipe-ref">p228-230</span></td>
+          </tr>
+          <tr class="break-row"><td>10:30am</td><td colspan="2">Break</td></tr>
+          <tr>
+            <td class="time-col">10:45am</td>
+            <td><span class="session-name">First Day, First Night, Syllabus Week</span><div class="session-desc">What to prioritize. What success looks like by end of Day 1 and Day 3.</div></td>
+            <td><span class="facilitator">Violet</span></td>
+          </tr>
+          <tr class="break-row"><td>12:15pm</td><td colspan="2">Lunch</td></tr>
+          <tr>
+            <td class="time-col">1:00pm</td>
+            <td><span class="session-name">Task Time</span><div class="session-desc">Walmart run coordination, bunk prep, unit setup, signage, final logistics. Lice check training.</div></td>
+            <td><span class="recipe-ref">p231-232</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">2:30pm</td>
+            <td><span class="session-name">Time in Kenwood and Evergreen</span><div class="session-desc">Staff split to their camp. Walk the grounds with your unit. Set up bunks. Final touches.</div></td>
+            <td><span class="facilitator">ULs/DLs</span></td>
+          </tr>
+          <tr class="break-row"><td>3:30pm</td><td colspan="2">Break</td></tr>
+          <tr>
+            <td class="time-col">3:45pm</td>
+            <td><span class="session-name">Self-Care + Goal Setting</span><div class="session-desc">Take care of yourself so you can take care of them. Set one goal for the first week.</div></td>
+            <td><span class="recipe-ref">p41-42, p99-101, p215</span></td>
+          </tr>
+          <tr class="break-row"><td>5:15pm</td><td colspan="2">Free Time</td></tr>
+          <tr class="break-row"><td>6:00pm</td><td colspan="2">Dinner</td></tr>
+          <tr>
+            <td class="time-col">7:00pm</td>
+            <td><span class="session-name">Closing Campfire + Counselor Show</span><div class="session-desc">The last night before campers. Celebrate the team. Set the tone.</div></td>
+            <td><span class="facilitator">Jack + Staff</span></td>
+          </tr>
+          <tr>
+            <td class="time-col">9:00pm</td>
+            <td><span class="session-name">Final Embers</span></td>
+            <td><span class="facilitator">ULs</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============== STILL TO SCHEDULE ============== -->
+  <div class="todo-section">
+    <h3>Still to Schedule (Wish List)</h3>
+    <div class="todo-item"><div class="todo-check"></div><div><strong>Walmart Trip</strong> - Could run as an evening option on Day 7 or Day 8 (split groups)</div></div>
+    <div class="todo-item"><div class="todo-check"></div><div><strong>Traditions at Camp</strong> - Could fold into Unit Campfires (Day 7 evening) or Day 9 morning</div></div>
+    <div class="todo-item"><div class="todo-check"></div><div><strong>What is actually OK / Phones and Camp</strong> - 20-min segment within Day 1 "Your Job This Summer" or Day 4 "Daily Schedule and Flow"</div></div>
+    <div class="todo-item"><div class="todo-check"></div><div><strong>Emergency Action Plans (full drill)</strong> - 45-min block on Day 6 afternoon or Day 8</div></div>
+    <div class="todo-item"><div class="todo-check"></div><div><strong>World Cup viewing</strong> - Check match schedule, likely an evening option</div></div>
+    <div class="todo-item"><div class="todo-check"></div><div><strong>In-service training idea</strong> (1 hour/week during summer) - Not a training week item, but worth deciding on and announcing</div></div>
+    <div class="todo-item"><div class="todo-check"></div><div><strong>Find 50</strong> (Violet) - Needs a slot, likely Day 1 or Day 7</div></div>
+  </div>
+
+  <!-- ============== RECIPE BOOK REFERENCE ============== -->
+  <div id="reference">
+    <div class="ref-section">
+      <div class="ref-header" onclick="this.parentElement.classList.toggle('open')">
+        <h3>Appetizers (Opening / Ice-Breaking)</h3>
+        <span class="chevron">&#9660;</span>
+      </div>
+      <div class="ref-body">
+        <table class="ref-table">
+          <thead><tr><th>Session</th><th>Page</th><th>Best For</th></tr></thead>
+          <tbody>
+            <tr><td>Team Arrival Window</td><td class="page-num">p11-13</td><td>Day 0</td></tr>
+            <tr><td>First Two Hours with Entire Team</td><td class="page-num">p14-17</td><td>Day 0</td></tr>
+            <tr><td>Cabin Bonding</td><td class="page-num">p18-20</td><td>Day 0</td></tr>
+            <tr><td>Community Building Activities</td><td class="page-num">p21-24</td><td>Day 0</td></tr>
+            <tr><td>"Honey, I'm Home!"</td><td class="page-num">p58-59</td><td>Day 2</td></tr>
+            <tr><td>"Decisions Are Like Hats, Haircuts, and Tattoos"</td><td class="page-num">p55-57</td><td>Day 2</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="ref-section">
+      <div class="ref-header" onclick="this.parentElement.classList.toggle('open')">
+        <h3>Main Dishes (Core Training Sessions)</h3>
+        <span class="chevron">&#9660;</span>
+      </div>
+      <div class="ref-body">
+        <table class="ref-table">
+          <thead><tr><th>Session</th><th>Page</th><th>Best For</th></tr></thead>
+          <tbody>
+            <tr><td>G.R.E.A.T. Camp Staff</td><td class="page-num">p64-65</td><td>Day 1</td></tr>
+            <tr><td>Minimum Viable Counselor</td><td class="page-num">p66-69</td><td>Day 1</td></tr>
+            <tr><td>Fostering a Culture of Safety</td><td class="page-num">p70-74</td><td>Day 3</td></tr>
+            <tr><td>Partnering with Campers</td><td class="page-num">p75-76</td><td>Day 2</td></tr>
+            <tr><td>Conflict in Community</td><td class="page-num">p77-78</td><td>Day 3</td></tr>
+            <tr><td>Our Impact + Equity Scenarios</td><td class="page-num">p79-82</td><td>Day 7</td></tr>
+            <tr><td>Ages and Stages</td><td class="page-num">p83-84</td><td>Day 2</td></tr>
+            <tr><td>Situational Action Planning</td><td class="page-num">p85-93</td><td>Day 8</td></tr>
+            <tr><td>Practicing Coworker Confrontations</td><td class="page-num">p89-93</td><td>Day 3</td></tr>
+            <tr><td>"What Have You Tried?"</td><td class="page-num">p94-95</td><td>Day 8</td></tr>
+            <tr><td>Self-Care Ooh La La</td><td class="page-num">p99-101</td><td>Day 9</td></tr>
+            <tr><td>How to Be Fun</td><td class="page-num">p102-103</td><td>Day 3</td></tr>
+            <tr><td>Co Agreements</td><td class="page-num">p104</td><td>Day 7</td></tr>
+            <tr><td>Build the Sandbox (Free Play)</td><td class="page-num">p105-106</td><td>Day 6</td></tr>
+            <tr><td>Fuel the Fire Within (SDT)</td><td class="page-num">p107-109</td><td>Bonus / Day 1</td></tr>
+            <tr><td>"Say It Better" (Communication)</td><td class="page-num">p110-111</td><td>Day 3 or Day 8</td></tr>
+            <tr><td>Burn-a-Hole-in-Your-Memory Moments</td><td class="page-num">p112-113</td><td>Day 4</td></tr>
+            <tr><td>A Day at Camp (Mock Day)</td><td class="page-num">p25-36</td><td>Day 4 + Day 6</td></tr>
+            <tr><td>Debriefing A Day at Camp</td><td class="page-num">p37-39</td><td>Day 4 + Day 6</td></tr>
+            <tr><td>"No, Really, What Are You Going to Say?"</td><td class="page-num">p163-165</td><td>Day 8</td></tr>
+            <tr><td>Two-Token Leadership</td><td class="page-num">p193-194</td><td>Day 8</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="ref-section">
+      <div class="ref-header" onclick="this.parentElement.classList.toggle('open')">
+        <h3>Desserts (Evening Programs / Fun)</h3>
+        <span class="chevron">&#9660;</span>
+      </div>
+      <div class="ref-body">
+        <table class="ref-table">
+          <thead><tr><th>Session</th><th>Page</th><th>Best For</th></tr></thead>
+          <tbody>
+            <tr><td>Evening Program Basics</td><td class="page-num">p126-130</td><td>Day 3 + Day 6</td></tr>
+            <tr><td>Core Stories</td><td class="page-num">p136-140</td><td>Day 7</td></tr>
+            <tr><td>Dream World</td><td class="page-num">p141-142</td><td>Evening option</td></tr>
+            <tr><td>Weeklong Options</td><td class="page-num">p143-144</td><td>Reference for summer</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="ref-section">
+      <div class="ref-header" onclick="this.parentElement.classList.toggle('open')">
+        <h3>Drinks (Reflections)</h3>
+        <span class="chevron">&#9660;</span>
+      </div>
+      <div class="ref-body">
+        <table class="ref-table">
+          <thead><tr><th>Session</th><th>Page</th><th>Best For</th></tr></thead>
+          <tbody>
+            <tr><td>End-of-Day Reflections</td><td class="page-num">p149</td><td>Every night (Embers)</td></tr>
+            <tr><td>Coffee Talks</td><td class="page-num">p150-151</td><td>Every morning</td></tr>
+            <tr><td>Ice-Breakers and Grout Games</td><td class="page-num">p157-159</td><td>Transitions / breaks</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="ref-section">
+      <div class="ref-header" onclick="this.parentElement.classList.toggle('open')">
+        <h3>Pantry Staples (Techniques &amp; References)</h3>
+        <span class="chevron">&#9660;</span>
+      </div>
+      <div class="ref-body">
+        <table class="ref-table">
+          <thead><tr><th>Session</th><th>Page</th><th>Best For</th></tr></thead>
+          <tbody>
+            <tr><td>Splitting Up Teams</td><td class="page-num">p175-176</td><td>Facilitator reference</td></tr>
+            <tr><td>Illuminating the Hidden Curriculum</td><td class="page-num">p177-178</td><td>Day 4 + Day 6</td></tr>
+            <tr><td>Stoplight Scheduling</td><td class="page-num">p179</td><td>Planning reference</td></tr>
+            <tr><td>Integration vs. Inclusion</td><td class="page-num">p181-185</td><td>Day 7</td></tr>
+            <tr><td>20 Tips for New Trainers</td><td class="page-num">p186-187</td><td>Facilitator prep</td></tr>
+            <tr><td>10 Things I Believe About Training</td><td class="page-num">p188-189</td><td>Facilitator prep</td></tr>
+            <tr><td>OAAARS</td><td class="page-num">p201</td><td>Day 7</td></tr>
+            <tr><td>Homesick Kids Handout</td><td class="page-num">p216</td><td>Day 2 reference</td></tr>
+            <tr><td>Ages &amp; Stages Tips</td><td class="page-num">p217-218</td><td>Day 2 reference</td></tr>
+            <tr><td>Preparing to Welcome Campers</td><td class="page-num">p224-227</td><td>Day 9</td></tr>
+            <tr><td>Camper Arrival Day Training</td><td class="page-num">p228-230</td><td>Day 9</td></tr>
+            <tr><td>Task Time</td><td class="page-num">p231-232</td><td>Day 9</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASSUMPTIONS -->
+  <div class="assumptions">
+    <h3>Assumptions</h3>
+    <ol>
+      <li>Training days run roughly 9am-9pm with built-in rest and free time.</li>
+      <li>ULs and DLs have already been on site for leadership training (June 11-14) and are ready to co-facilitate.</li>
+      <li>Cert staff (lifeguard, ropes) completed certifications June 12-14 and are integrated into general training starting June 15.</li>
+      <li>Kitchen team arrived June 8 and is not part of general training schedule (runs parallel under Diego/Mike).</li>
+      <li>Support staff (housekeeping, maintenance) are included in relevant sessions but may have separate logistics blocks.</li>
+      <li>Violet and Jack co-own facilitation. Named facilitators are suggestions, not assignments.</li>
+      <li>Evening programs on training days serve double duty: staff experience them AND learn how to run them.</li>
+    </ol>
+  </div>
+
+  <div class="footer">
+    K&amp;E Staff Training 2026 &middot; Built from Violet's Big Rocks, Pre Camp Doc, and Staff Training Recipe Book &middot; April 2, 2026
+  </div>
+
+</div>
+
+<script>
+  // Nav bar click handling
+  document.querySelectorAll('.nav-bar button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-bar button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const target = btn.dataset.day;
+
+      if (target === 'overview') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      if (target === 'reference') {
+        const el = document.getElementById('reference');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
+      const el = document.getElementById(target);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (!el.classList.contains('open')) {
+          el.classList.add('open');
+        }
+      }
+    });
+  });
+
+  // Open first day by default
+  document.getElementById('day0').classList.add('open');
+</script>
+
+</body>
+</html>
